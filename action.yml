@@ -1,0 +1,33 @@
+name: Yearcap Year Card
+description: Put your GitHub year in review in your profile README, as a card that links to your full story.
+author: Róbert N
+branding:
+  icon: calendar
+  color: purple
+inputs:
+  username:
+    description: GitHub username to make the card for. Defaults to the owner of the repository.
+    required: false
+    default: ${{ github.repository_owner }}
+  readme:
+    description: Path to the README to update.
+    required: false
+    default: README.md
+  width:
+    description: Width of the card in pixels.
+    required: false
+    default: '600'
+  commit_message:
+    description: Commit message used when the card changes.
+    required: false
+    default: Update Yearcap year card
+outputs:
+  story:
+    description: Link to the full year-in-review story.
+  image:
+    description: Link to the card image.
+  changed:
+    description: '"true" if the README was updated.'
+runs:
+  using: node20
+  main: index.js
